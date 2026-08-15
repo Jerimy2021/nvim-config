@@ -59,11 +59,12 @@ vim.lsp.enable("clangd")
 -- 2. Configurar C# (Roslyn)
 -- ===========================================
 vim.lsp.config("roslyn", {
-  cmd = { "roslyn-ls" },
   capabilities = capabilities,
-  root_dir = function(filepath)
-    return vim.fs.root(filepath, { "*.sln", "*.csproj", ".git" })
-  end,
+  settings = {
+    ["csharp|vb"] = {
+      formatting = { enable = true },
+    },
+  },
 })
 vim.lsp.enable("roslyn")
 
