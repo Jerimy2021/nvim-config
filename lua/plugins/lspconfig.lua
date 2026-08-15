@@ -79,3 +79,75 @@ vim.lsp.config("jdtls", {
   end,
 })
 vim.lsp.enable("jdtls")
+
+-- ===========================================
+-- 4. Configurar Python (pyright)
+-- ===========================================
+vim.lsp.config("pyright", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("pyright")
+
+-- ===========================================
+-- 5. Configurar Rust (rust-analyzer)
+-- ===========================================
+vim.lsp.config("rust_analyzer", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("rust_analyzer")
+
+-- ===========================================
+-- 6. Configurar Lua (lua_ls)
+-- ===========================================
+vim.lsp.config("lua_ls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("lua_ls")
+
+-- ===========================================
+-- 7. Configurar HTML (vscode-html-language-server)
+-- ===========================================
+vim.lsp.config("html", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("html")
+
+-- ===========================================
+-- 8. Configurar CSS (cssls)
+-- ===========================================
+vim.lsp.config("cssls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("cssls")
+
+-- ===========================================
+-- 9. Configurar JSON (jsonls)
+-- ===========================================
+vim.lsp.config("jsonls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("jsonls")
+
+-- ===========================================
+-- 10. Configurar YAML (yamlls)
+-- ===========================================
+vim.lsp.config("yamlls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("yamlls")
+
+-- ===========================================
+-- 11. Configurar TypeScript/JavaScript (ts_ls)
+-- ===========================================
+vim.lsp.config("ts_ls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("ts_ls")
+
+-- ===========================================
+-- 12. Configurar Bash (bashls)
+-- ===========================================
+vim.lsp.config("bashls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("bashls")
