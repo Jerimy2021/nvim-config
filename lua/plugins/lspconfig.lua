@@ -62,7 +62,21 @@ vim.lsp.enable("clangd")
 -- ===========================================
 -- 2. Configurar C# (Roslyn)
 -- ===========================================
+-- El default de roslyn.nvim (lsp/roslyn.lua) solo manda --stdio. Eso
+-- alcanza cuando el binario viene con un wrapper (ej. el paquete
+-- "roslyn" de Mason), pero apuntando directo al binario real de Nix
+-- (roslyn-ls) hace falta pasarle --logLevel y --extensionLogDirectory
+-- a mano: Microsoft.CodeAnalysis.LanguageServer los pide como
+-- obligatorios y muere al toque si faltan ("Option '--logLevel' is
+-- required"). Se reusa el path resolver real del plugin
+-- (roslyn.utils.get_roslyn_lsp_path) en vez de hardcodear el binario.
 vim.lsp.config("roslyn", {
+  cmd = {
+    require("roslyn.utils").get_roslyn_lsp_path(),
+    "--logLevel=Information",
+    "--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.log.get_filename()),
+    "--stdio",
+  },
   capabilities = capabilities,
   settings = {
     ["csharp|vb"] = {
