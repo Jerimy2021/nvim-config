@@ -55,10 +55,22 @@ wk.add({
   { "<leader>V", desc = "Ver imagen actual (feh) 🖼️" },
   { "<leader>j", desc = "Saltar (Jump List) 🦘" },
 
-  -- Tienes plugins que auto-crean <leader>t y <leader>v en segundo plano.
-  -- Les damos un nombre aquí para que no salgan como "+3 keymaps" sin contexto.
-  { "<leader>t", group = "Terminal / Tests 🖥️" },
+  -- Tienes plugins que auto-crean <leader>v en segundo plano.
+  -- Le damos un nombre aquí para que no salga como "+N keymaps" sin contexto.
+  -- (<leader>t también se documenta más abajo, en su propio grupo con
+  -- hijos — tenerlo duplicado acá con otra etiqueta ("Terminal / Tests")
+  -- solo generaba dos registros distintos para el mismo prefijo.)
   { "<leader>v", group = "Visual / Selecciones 🖱️" },
+
+  -- <leader>a (Harpoon: agregar archivo), <leader>h (Harpoon: menú
+  -- rápido) y <leader>d (hydra de DAP) son atajos de una sola letra ya
+  -- mapeados directo en harpoon.lua/hydra.lua — which-key nunca pisa un
+  -- mapeo real ya existente (ver which-key/triggers.lua: is_mapped()),
+  -- así que un grupo which-key en esa misma letra queda inalcanzable
+  -- para siempre. Por eso Avante vive en <leader>i y DAP en <leader>b
+  -- más abajo, no en <leader>a/<leader>d. El submenú de Harpoon
+  -- (<leader>ha/hm) se sacó del todo: era 100% redundante con lo que
+  -- ya hacen <leader>a y <leader>h directo.
   {
     mode = { "x" }, -- Aplica solo cuando seleccionas texto
     { "<leader>p", '"_dP', desc = "Pegar sin sobreescribir portapapeles 📋" },
@@ -75,14 +87,14 @@ wk.add({
   { "<leader>tv", "<cmd>vertical terminal<CR>", desc = "Terminal vertical" },
   
   -- Copilot / Inteligencia IA (Avante)
-  { "<leader>a", group = "Asistente IA (Avante) 🤖" },
-  { "<leader>aa", "<cmd>AvanteAsk<cr>", desc = "Preguntar a la IA (Chat Lateral)" },
-  { "<leader>ae", "<cmd>AvanteEdit<cr>", desc = "Editar código seleccionado en vivo", mode = "v" },
-  { "<leader>ar", "<cmd>AvanteRefresh<cr>", desc = "Refrescar IA" },
-  { "<leader>at", "<cmd>AvanteToggle<cr>", desc = "Ocultar/Mostrar panel lateral" },
-  
+  { "<leader>i", group = "Asistente IA (Avante) 🤖" },
+  { "<leader>ia", "<cmd>AvanteAsk<cr>", desc = "Preguntar a la IA (Chat Lateral)" },
+  { "<leader>ie", "<cmd>AvanteEdit<cr>", desc = "Editar código seleccionado en vivo", mode = "v" },
+  { "<leader>ir", "<cmd>AvanteRefresh<cr>", desc = "Refrescar IA" },
+  { "<leader>it", "<cmd>AvanteToggle<cr>", desc = "Ocultar/Mostrar panel lateral" },
+
   -- (Opcional) Dejo el toggle del texto fantasma por si quieres apagarlo rápido
-  { "<leader>ag", "<cmd>Copilot toggle<cr>", desc = "Prender/Apagar Texto Fantasma" },
+  { "<leader>ig", "<cmd>Copilot toggle<cr>", desc = "Prender/Apagar Texto Fantasma" },
 
   { "<leader>c", group = "Competitivo / Leetcode 🏆" },
   { "<leader>cl", "<cmd>Leet<cr>", desc = "Abrir entorno LeetCode" },
@@ -91,14 +103,14 @@ wk.add({
   { "<leader>ce", "<cmd>CompetiTest edit_testcase<cr>", desc = "Editar Caso de prueba" },
   { "<leader>cd", "<cmd>CompetiTest receive testcases<cr>", desc = "Descargar Casos" },
 
-  { "<leader>d", group = "Debugging (DAP) 🪲" },
-  { "<leader>db", "<cmd>DapToggleBreakpoint<cr>", desc = "Poner/Quitar Breakpoint" },
-  { "<leader>di", "<cmd>DapStepInto<cr>", desc = "Entrar a la función" },
-  { "<leader>do", "<cmd>DapStepOver<cr>", desc = "Pasar siguiente línea" },
-  { "<leader>dt", "<cmd>DapTerminate<cr>", desc = "Detener Debugger" },
-  { "<leader>du", function() require("dapui").toggle() end, desc = "Paneles de Variables" },
-  { "<leader>dv", "<cmd>Telescope dap variables<cr>", desc = "Buscar Variables" },
-  { "<leader>df", "<cmd>Telescope dap frames<cr>", desc = "Ver Pila de llamadas" },
+  { "<leader>b", group = "Debugging (DAP) 🪲" },
+  { "<leader>bp", "<cmd>DapToggleBreakpoint<cr>", desc = "Poner/Quitar Breakpoint" },
+  { "<leader>bi", "<cmd>DapStepInto<cr>", desc = "Entrar a la función" },
+  { "<leader>bo", "<cmd>DapStepOver<cr>", desc = "Pasar siguiente línea" },
+  { "<leader>bt", "<cmd>DapTerminate<cr>", desc = "Detener Debugger" },
+  { "<leader>bu", function() require("dapui").toggle() end, desc = "Paneles de Variables" },
+  { "<leader>bv", "<cmd>Telescope dap variables<cr>", desc = "Buscar Variables" },
+  { "<leader>bf", "<cmd>Telescope dap frames<cr>", desc = "Ver Pila de llamadas" },
 
   { "<leader>f", group = "Archivos / Búsqueda 🔍" },
   { "<leader>fe", "<cmd>NvimTreeToggle<cr>", desc = "Explorador Lateral" },
@@ -106,10 +118,6 @@ wk.add({
   { "<leader>fg", function() Snacks.picker.grep() end, desc = "Buscar Palabra" },
   { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Ver Buffers" },
   { "<leader>fh", function() Snacks.picker.help() end, desc = "Buscar Ayuda" },
-
-  { "<leader>h", group = "Opciones Harpoon ⚓" },
-  { "<leader>ha", function() require("harpoon"):list():add() end, desc = "Marcar archivo" },
-  { "<leader>hm", function() require("harpoon").ui:toggle_quick_menu(require("harpoon"):list()) end, desc = "Abrir Menú Harpoon" },
 
   -- K, gd, gD, gi, go, gr, gs, <F2>, <F3>, <F4> y <leader>le son
   -- buffer-local (solo existen con un LSP adjuntado) — se registran en

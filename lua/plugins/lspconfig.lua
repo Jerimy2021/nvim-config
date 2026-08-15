@@ -24,10 +24,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<F2>", vim.lsp.buf.rename, "LSP: renombrar símbolo")
     map({ "n", "x" }, "<F3>", function() vim.lsp.buf.format({ async = true }) end, "LSP: formatear código")
     map("n", "<F4>", vim.lsp.buf.code_action, "LSP: acciones de código")
-    -- Antes vivía en <leader>vd (grupo "Visual / Selecciones" en
-    -- which-key.lua) — no tiene nada que ver con selección visual, es
-    -- diagnóstico LSP. Se mueve a <leader>le, dentro del grupo
-    -- "Lenguaje / LSP" (<leader>ld ya es la lista completa de errores).
     map("n", "<leader>le", vim.diagnostic.open_float, "LSP: diagnóstico en línea actual")
   end,
 })
