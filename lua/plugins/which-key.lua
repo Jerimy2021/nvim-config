@@ -111,6 +111,9 @@ wk.add({
   { "<leader>ha", function() require("harpoon"):list():add() end, desc = "Marcar archivo" },
   { "<leader>hm", function() require("harpoon").ui:toggle_quick_menu(require("harpoon"):list()) end, desc = "Abrir Menú Harpoon" },
 
+  -- K, gd, gD, gi, go, gr, gs, <F2>, <F3>, <F4> y <leader>le son
+  -- buffer-local (solo existen con un LSP adjuntado) — se registran en
+  -- lspconfig.lua (LspAttach), which-key los detecta solo por su `desc`.
   { "<leader>l", group = "Lenguaje / LSP 🧠" },
   { "<leader>lf", function() vim.lsp.buf.format() end, desc = "Formatear Código (Prettier/LSP) ✨" },
   { "<leader>lr", function() vim.lsp.buf.rename() end, desc = "Renombrar Variable" },

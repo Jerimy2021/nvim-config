@@ -4,23 +4,31 @@ local capabilities = vim.tbl_deep_extend(
   require("cmp_nvim_lsp").default_capabilities()
 )
 
--- Keymaps automáticos al adjuntar un cliente LSP
+-- Keymaps automáticos al adjuntar un cliente LSP. Son buffer-local (solo
+-- existen en buffers con LSP activo) — which-key los detecta solo por su
+-- `desc`, no hace falta declararlos en which-key.lua (eso es solo para
+-- atajos <leader> globales/estáticos, ver el grupo "Lenguaje / LSP" ahí).
 vim.api.nvim_create_autocmd("LspAttach", {
   desc = "LSP actions",
   callback = function(event)
-    local opts = { buffer = event.buf }
-    local map = vim.keymap.set
-    map("n", "K", vim.lsp.buf.hover, opts)
-    map("n", "gd", vim.lsp.buf.definition, opts)
-    map("n", "gD", vim.lsp.buf.declaration, opts)
-    map("n", "gi", vim.lsp.buf.implementation, opts)
-    map("n", "go", vim.lsp.buf.type_definition, opts)
-    map("n", "gr", vim.lsp.buf.references, opts)
-    map("n", "gs", vim.lsp.buf.signature_help, opts)
-    map("n", "<F2>", vim.lsp.buf.rename, opts)
-    map({ "n", "x" }, "<F3>", function() vim.lsp.buf.format({ async = true }) end, opts)
-    map("n", "<F4>", vim.lsp.buf.code_action, opts)
-    map("n", "<leader>vd", vim.diagnostic.open_float, opts)
+    local function map(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
+    end
+    map("n", "K", vim.lsp.buf.hover, "LSP: hover (documentación)")
+    map("n", "gd", vim.lsp.buf.definition, "LSP: ir a definición")
+    map("n", "gD", vim.lsp.buf.declaration, "LSP: ir a declaración")
+    map("n", "gi", vim.lsp.buf.implementation, "LSP: ir a implementación")
+    map("n", "go", vim.lsp.buf.type_definition, "LSP: ir a definición de tipo")
+    map("n", "gr", vim.lsp.buf.references, "LSP: ver referencias")
+    map("n", "gs", vim.lsp.buf.signature_help, "LSP: ver firma de función")
+    map("n", "<F2>", vim.lsp.buf.rename, "LSP: renombrar símbolo")
+    map({ "n", "x" }, "<F3>", function() vim.lsp.buf.format({ async = true }) end, "LSP: formatear código")
+    map("n", "<F4>", vim.lsp.buf.code_action, "LSP: acciones de código")
+    -- Antes vivía en <leader>vd (grupo "Visual / Selecciones" en
+    -- which-key.lua) — no tiene nada que ver con selección visual, es
+    -- diagnóstico LSP. Se mueve a <leader>le, dentro del grupo
+    -- "Lenguaje / LSP" (<leader>ld ya es la lista completa de errores).
+    map("n", "<leader>le", vim.diagnostic.open_float, "LSP: diagnóstico en línea actual")
   end,
 })
 
