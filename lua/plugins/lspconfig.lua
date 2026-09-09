@@ -40,8 +40,11 @@ vim.lsp.config("clangd", {
     "--query-driver=/nix/store/*/bin/gcc",
   },
   filetypes = { "c", "cpp", "objc", "objcpp", "arduino" },
-  root_dir = function(filepath)
-    return vim.fs.root(filepath, { "compile_commands.json", "compile_flags.txt", ".git" })
+  -- root_dir debe ser async (bufnr, on_dir) en la API nueva de vim.lsp.enable;
+  -- la firma vieja sync(filepath) hace que el auto-attach se cuelgue en
+  -- silencio esperando un on_dir() que nunca se llama.
+  root_dir = function(bufnr, on_dir)
+    on_dir(vim.fs.root(bufnr, { "compile_commands.json", "compile_flags.txt", ".git" }))
   end,
   capabilities = capabilities,
   init_options = {
@@ -92,8 +95,9 @@ vim.lsp.enable("roslyn")
 vim.lsp.config("jdtls", {
   cmd = { "jdtls" },
   capabilities = capabilities,
-  root_dir = function(filepath)
-    return vim.fs.root(filepath, { ".git", "mvnw", "gradlew", "pom.xml", "build.gradle" })
+  -- Mismo fix que clangd: root_dir debe ser async (bufnr, on_dir).
+  root_dir = function(bufnr, on_dir)
+    on_dir(vim.fs.root(bufnr, { ".git", "mvnw", "gradlew", "pom.xml", "build.gradle" }))
   end,
 })
 vim.lsp.enable("jdtls")
