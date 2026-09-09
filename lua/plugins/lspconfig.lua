@@ -39,7 +39,7 @@ vim.lsp.config("clangd", {
     "--header-insertion=iwyu",
     "--query-driver=/nix/store/*/bin/gcc",
   },
-  filetypes = { "c", "cpp", "objc", "objcpp" },
+  filetypes = { "c", "cpp", "objc", "objcpp", "arduino" },
   root_dir = function(filepath)
     return vim.fs.root(filepath, { "compile_commands.json", "compile_flags.txt", ".git" })
   end,
