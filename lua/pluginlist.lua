@@ -61,9 +61,10 @@ return {
     "yetone/avante.nvim",
     event = "VeryLazy",
     lazy = false,
-    version = false, 
+    version = false,
     build = "make",
     dependencies = {
+	  "ColinKenedy/mega.cmdparse",
       "stevearc/dressing.nvim",
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
