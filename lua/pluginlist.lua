@@ -64,7 +64,8 @@ return {
     version = false,
     build = "make",
     dependencies = {
-	  "ColinKennedy/mega.cmdparse",
+	  "ColinKennedy/mega.logging",
+      "ColinKennedy/mega.cmdparse",
       "stevearc/dressing.nvim",
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
